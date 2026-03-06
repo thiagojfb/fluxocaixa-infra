@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: fluxocaixa
+
+resources:
+  # Namespace
+  - namespace.yml
+
+  # Keycloak
+  - keycloak/configmap-realm.yml
+  - keycloak/pvc.yml
+  - keycloak/deployment.yml
+  - keycloak/service.yml
+
+  # Backend (Spring Boot)
+  - backend/configmap.yml
+  - backend/pvc.yml
+  - backend/deployment.yml
+  - backend/service.yml
+
+  # Frontend (Next.js)
+  - frontend/configmap.yml
+  - frontend/deployment.yml
+  - frontend/service.yml
+
+  # NodePort Services (acesso local)
+  - nodeport-services.yml
+
+labels:
+  - pairs:
+      app.kubernetes.io/managed-by: kustomize
+    includeSelectors: false

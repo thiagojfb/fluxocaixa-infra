@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: fluxocaixa
+  labels:
+    app.kubernetes.io/name: frontend
+    app.kubernetes.io/part-of: fluxocaixa
+data:
+  NEXTAUTH_URL: "http://localhost:30000"
+  NEXTAUTH_SECRET: "fluxocaixa-nextauth-secret-key-change-in-production"
+  AUTH_TRUST_HOST: "true"
+  # Issuer público (para redirects no browser)
+  KEYCLOAK_ISSUER: "http://localhost:30180/realms/fluxocaixa"
+  # Issuer interno (chamadas server-side pod-to-pod)
+  KEYCLOAK_ISSUER_INTERNAL: "http://keycloak.fluxocaixa.svc.cluster.local:8080/realms/fluxocaixa"
+  KEYCLOAK_CLIENT_ID: "fluxocaixa-api"
+  KEYCLOAK_CLIENT_SECRET: "fluxocaixa-secret"
+  # URL pública da API (usada no browser via NEXT_PUBLIC_*)
+  NEXT_PUBLIC_API_URL: "http://localhost:30080"
+  # URL interna da API (chamadas server-side pod-to-pod)
+  API_URL_INTERNAL: "http://backend.fluxocaixa.svc.cluster.local:8080"
