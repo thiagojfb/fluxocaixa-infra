@@ -152,7 +152,7 @@ kubectl apply -f k8s/nodeport-services.yml
 | Backend    | http://localhost:30080     | (protegido por JWT)      |
 | Keycloak   | http://localhost:30180     | admin / admin            |
 | Swagger UI | http://localhost:30080/swagger-ui.html | (público)      |
-| H2 Console | http://localhost:30080/h2-console      | (público)      |
+| H2 Console | http://localhost:30080/h2-console      driver: jdbc:h2:file:/data/fluxocaixa    | (público)      |
 
 ## Arquitetura de rede
 
